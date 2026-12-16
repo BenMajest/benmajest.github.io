@@ -2,8 +2,8 @@
    BEN MAJEST — SITE CONTENT
 
    This is the only file that needs editing to change what the site says.
-   The first project (the reel) is real. Everything else below is still
-   PLACEHOLDER text until the real details go in.
+   The first project (the reel) and the bio are real. Everything else below
+   is still PLACEHOLDER text until the real details go in.
 
    Rules of thumb:
    - Keep the quote marks and the commas exactly as they are.
@@ -116,8 +116,7 @@ window.SITE = {
      ------------------------------------------------------------------------ */
   about: {
     paragraphs: [
-      "Ben's bio goes here. Two or three short paragraphs work well: where he is based, the kind of work he directs, and what he cares about in it.",
-      "A second paragraph can cover the people and companies he has worked with, and any screenings or awards worth naming.",
+      "Ben Majest is a NYC based film director.",
     ],
     portrait: "",
   },
