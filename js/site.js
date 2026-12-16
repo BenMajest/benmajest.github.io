@@ -170,23 +170,24 @@
 
   /* ---------- views ---------- */
 
-  /* The contact details: email, any extra lines, then links. Empty when there is nothing to show. */
+  /* The contact details. The email address stands by itself, with no heading and no
+     label. Any extra lines and links follow it, each with its own label so visitors
+     can tell them apart. Empty when there is nothing to show. */
   function contactHTML() {
     var contact = SITE.contact || {};
+    var email = String(contact.email || "").trim();
     var rows = "";
-    if (contact.email) {
-      rows += "<dt>Email</dt><dd>" + linkHTML(contact.email, "mailto:" + contact.email) + "</dd>";
-    }
     list(contact.lines).forEach(function (line) {
       if (line && line.text) rows += "<dt>" + esc(line.label) + "</dt><dd>" + linkHTML(line.text, line.link) + "</dd>";
     });
     activeLinks().forEach(function (link) {
       rows += "<dt>" + esc(link.label) + "</dt><dd>" + linkHTML(prettyUrl(link.url), link.url) + "</dd>";
     });
-    if (!rows) return "";
-    return '<section class="page contact" aria-labelledby="contact-title">' +
-      '<h2 class="page-title" id="contact-title">Contact</h2>' +
-      '<div class="page-body"><dl class="contact-list">' + rows + "</dl></div></section>";
+    if (!email && !rows) return "";
+    return '<section class="contact" aria-label="Contact">' +
+      (email ? '<p class="contact-email">' + linkHTML(email, "mailto:" + email) + "</p>" : "") +
+      (rows ? '<dl class="contact-list">' + rows + "</dl>" : "") +
+      "</section>";
   }
 
   /* The line about Ben, under the work. Empty when content.js leaves it empty. */

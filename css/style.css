@@ -334,9 +334,15 @@ main {
 
 /* ---------- Contact, Not found ---------- */
 
-/* The contact details: under the line about Ben, or straight under the work when there is no such line. */
-.contact { margin-top: clamp(48px, 7vw, 104px); }
-.bio + .contact { margin-top: clamp(28px, 3.6vw, 52px); }
+/* The contact details: right under the line about Ben, or under the work when there is no such line.
+   The email address is a plain line, with no heading and no label. */
+.contact {
+  margin-top: clamp(48px, 7vw, 104px);
+  line-height: 1.45;
+}
+.bio + .contact { margin-top: 8px; }
+.contact-email { overflow-wrap: anywhere; }
+.contact-email + .contact-list { margin-top: 16px; }
 
 .page {
   display: grid;
@@ -363,12 +369,14 @@ main {
 .contact-list dd { overflow-wrap: anywhere; }
 
 .page-body a,
+.contact-email a,
 .contact-list a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 .page-body a:hover,
+.contact-email a:hover,
 .contact-list a:hover { text-decoration-thickness: 2px; }
 
 /* The line about Ben, under the work. */

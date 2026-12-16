@@ -74,10 +74,13 @@ window.SITE = {
   bio: "Ben Majest is a NYC based film director.",
 
   /* ------------------------------------------------------------------------
-     CONTACT — shown on the page, under the line about Ben.
-     email   Shown as a link that opens the visitor's mail app.
+     CONTACT — shown on the page, right under the line about Ben.
+     email   Shown as it is, with no heading and no label, as a link that
+             opens the visitor's mail app.
      lines   Anything else: a rep, a production company, a phone number.
-             link is optional (a web address, or "mailto:someone@example.com").
+             Each shows with its label in front, so visitors can tell them
+             apart. link is optional (a web address, or
+             "mailto:someone@example.com").
 
      With all of it left empty, no contact section shows.
      ------------------------------------------------------------------------ */
@@ -89,7 +92,7 @@ window.SITE = {
   },
 
   /* ------------------------------------------------------------------------
-     LINKS — shown with the contact details.
+     LINKS — shown with the contact details, each with its label in front.
      Paste the full address, e.g. "https://vimeo.com/username".
      Left empty, a link does not appear.
      ------------------------------------------------------------------------ */
