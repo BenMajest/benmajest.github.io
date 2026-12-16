@@ -189,15 +189,15 @@
       '<div class="page-body"><dl class="contact-list">' + rows + "</dl></div></section>";
   }
 
-  /* The line about Ben at the bottom of the page. Empty when content.js leaves it empty. */
+  /* The line about Ben, under the work. Empty when content.js leaves it empty. */
   function bioHTML() {
     var text = String(SITE.bio || "").trim();
     return text ? '<p class="bio">' + esc(text) + "</p>" : "";
   }
 
   /* The one page. A featured project plays right here; any other project is a
-     picture that opens a page of its own. The contact details sit underneath,
-     and the line about Ben comes last. */
+     picture that opens a page of its own. The line about Ben sits underneath,
+     and the contact details come last. */
   function viewHome() {
     var reels = "";
     var tiles = "";
@@ -220,8 +220,8 @@
       title: "",
       html: '<h1 class="visually-hidden">' + esc([NAME, ROLE].filter(Boolean).join(" — ")) + "</h1>" +
         (work || '<p class="empty">Work coming soon.</p>') +
-        contactHTML() +
-        bioHTML(),
+        bioHTML() +
+        contactHTML(),
     };
   }
 

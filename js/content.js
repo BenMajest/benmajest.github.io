@@ -2,9 +2,9 @@
    BEN MAJEST — SITE CONTENT
 
    This is the only file that needs editing to change what the site says.
-   The site is one page: the name, the reel, the contact details under
-   the reel, and a line about Ben at the bottom. Further projects are
-   left out until the real ones are ready.
+   The site is one page: the name, the reel, a line about Ben under the
+   reel, and the contact details under that. Further projects are left
+   out until the real ones are ready.
 
    Rules of thumb:
    - Keep the quote marks and the commas exactly as they are.
@@ -69,7 +69,12 @@ window.SITE = {
   ],
 
   /* ------------------------------------------------------------------------
-     CONTACT — shown on the page, under the reel.
+     BIO — the line about Ben, under the reel.
+     ------------------------------------------------------------------------ */
+  bio: "Ben Majest is a NYC based film director.",
+
+  /* ------------------------------------------------------------------------
+     CONTACT — shown on the page, under the line about Ben.
      email   Shown as a link that opens the visitor's mail app.
      lines   Anything else: a rep, a production company, a phone number.
              link is optional (a web address, or "mailto:someone@example.com").
@@ -92,10 +97,4 @@ window.SITE = {
     { label: "Vimeo", url: "" },
     { label: "Instagram", url: "" },
   ],
-
-  /* ------------------------------------------------------------------------
-     BIO — the line about Ben at the bottom of the page, under the contact
-     details.
-     ------------------------------------------------------------------------ */
-  bio: "Ben Majest is a NYC based film director.",
 };
