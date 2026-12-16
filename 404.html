@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Not found — Ben Majest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 clamp(20px, 4.5vw, 64px);
+      background: #fff;
+      color: #111;
+      font: 400 1rem/1.7 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wordmark {
+      font-family: "Source Sans 3", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+      font-weight: 300;
+      font-variation-settings: "wght" 275;
+      font-size: clamp(1.375rem, 1.05rem + 1.3vw, 2rem);
+      line-height: 1;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: inherit;
+    }
+    p { margin: 28px 0 0; color: #6e6e6e; }
+    p a { color: #111; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  </style>
+  <script>
+    /* Works out where the site's front page is (it sits in a sub-folder on the
+       temporary github.io address, and at the top level on benmajest.nyc), and
+       sends plain addresses such as /about to the matching page. */
+    (function () {
+      var parts = location.pathname.split("/");
+      var base = /\.github\.io$/i.test(location.hostname) && parts[1] ? "/" + parts[1] + "/" : "/";
+      var rest = location.pathname.slice(base.length).replace(/\/+$/, "");
+      window.SITE_HOME = base;
+      if (/^(about|contact|work(\/[a-z0-9-]+)?)$/i.test(rest)) location.replace(base + "#/" + rest);
+    })();
+  </script>
+</head>
+<body>
+  <a class="wordmark" id="home" href="/">Ben Majest</a>
+  <p>That page isn’t here. <a id="back" href="/">See the work</a>.</p>
+  <script>
+    document.getElementById("home").href = window.SITE_HOME;
+    document.getElementById("back").href = window.SITE_HOME;
+  </script>
+</body>
+</html>
