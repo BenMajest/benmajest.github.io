@@ -2,9 +2,9 @@
    BEN MAJEST — SITE CONTENT
 
    This is the only file that needs editing to change what the site says.
-   The site is one page: the name, a line under it, the reel, and the
-   contact details under the reel. The contact details and any further
-   projects are left empty until the real ones are ready.
+   The site is one page: the name, the reel, the contact details under
+   the reel, and a line about Ben at the bottom. Further projects are
+   left out until the real ones are ready.
 
    Rules of thumb:
    - Keep the quote marks and the commas exactly as they are.
@@ -15,11 +15,6 @@
 window.SITE = {
   name: "Ben Majest",
   role: "Director",
-
-  /* ------------------------------------------------------------------------
-     TAGLINE — the line under the name at the top of the page.
-     ------------------------------------------------------------------------ */
-  tagline: "Ben Majest is a NYC based film director.",
 
   /* ------------------------------------------------------------------------
      WORK — one block per project.
@@ -79,10 +74,10 @@ window.SITE = {
      lines   Anything else: a rep, a production company, a phone number.
              link is optional (a web address, or "mailto:someone@example.com").
 
-     All left empty, as now, no contact section shows.
+     With all of it left empty, no contact section shows.
      ------------------------------------------------------------------------ */
   contact: {
-    email: "",
+    email: "inquire@benmajest.nyc",
     lines: [
       { label: "Representation", text: "", link: "" },
     ],
@@ -97,4 +92,10 @@ window.SITE = {
     { label: "Vimeo", url: "" },
     { label: "Instagram", url: "" },
   ],
+
+  /* ------------------------------------------------------------------------
+     BIO — the line about Ben at the bottom of the page, under the contact
+     details.
+     ------------------------------------------------------------------------ */
+  bio: "Ben Majest is a NYC based film director.",
 };
