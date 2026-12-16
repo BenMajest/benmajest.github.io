@@ -2,8 +2,9 @@
    BEN MAJEST — SITE CONTENT
 
    This is the only file that needs editing to change what the site says.
-   What shows on the site now is real: the reel and the bio. More projects
-   and the contact details are left empty until the real ones are ready.
+   The site is one page: the name, a line under it, the reel, and the
+   contact details under the reel. The contact details and any further
+   projects are left empty until the real ones are ready.
 
    Rules of thumb:
    - Keep the quote marks and the commas exactly as they are.
@@ -16,6 +17,11 @@ window.SITE = {
   role: "Director",
 
   /* ------------------------------------------------------------------------
+     TAGLINE — the line under the name at the top of the page.
+     ------------------------------------------------------------------------ */
+  tagline: "Ben Majest is a NYC based film director.",
+
+  /* ------------------------------------------------------------------------
      WORK — one block per project.
 
      title        The project's name.
@@ -26,7 +32,9 @@ window.SITE = {
      still        A picture for the grid, e.g. "images/project-one.jpg"
                   (16:9, around 2000 pixels wide works well). A full web
                   address of a picture works too.
-     featured     true makes it the big full-width one. Use it once, or not at all.
+     featured     true makes it the big one that plays right on the page.
+                  Projects without it appear underneath as smaller pictures
+                  that each open a page of their own.
      description  A sentence or two. Optional.
      credits      Pairs of ["Role", "Name"]. Optional.
      ------------------------------------------------------------------------ */
@@ -66,23 +74,12 @@ window.SITE = {
   ],
 
   /* ------------------------------------------------------------------------
-     ABOUT — each pair of quote marks is one paragraph.
-     portrait is optional, e.g. "images/ben.jpg"
-     ------------------------------------------------------------------------ */
-  about: {
-    paragraphs: [
-      "Ben Majest is a NYC based film director.",
-    ],
-    portrait: "",
-  },
-
-  /* ------------------------------------------------------------------------
-     CONTACT
+     CONTACT — shown on the page, under the reel.
      email   Shown as a link that opens the visitor's mail app.
      lines   Anything else: a rep, a production company, a phone number.
              link is optional (a web address, or "mailto:someone@example.com").
 
-     All left empty, as now, the page says "Contact details coming soon."
+     All left empty, as now, no contact section shows.
      ------------------------------------------------------------------------ */
   contact: {
     email: "",
@@ -92,7 +89,7 @@ window.SITE = {
   },
 
   /* ------------------------------------------------------------------------
-     LINKS — shown on the contact page and at the bottom of every page.
+     LINKS — shown with the contact details.
      Paste the full address, e.g. "https://vimeo.com/username".
      Left empty, a link does not appear.
      ------------------------------------------------------------------------ */

@@ -13,7 +13,7 @@
 
   var main = document.getElementById("main");
   var footer = document.querySelector(".site-footer");
-  var navLinks = document.querySelectorAll("[data-nav]");
+  var tagline = document.getElementById("tagline");
 
   /* ---------- helpers ---------- */
 
@@ -171,24 +171,50 @@
 
   /* ---------- views ---------- */
 
-  function viewWork() {
-    if (!projects.length) {
-      return { nav: "work", title: "", html: '<p class="empty">Work coming soon.</p>' };
+  /* The contact details: email, any extra lines, then links. Empty when there is nothing to show. */
+  function contactHTML() {
+    var contact = SITE.contact || {};
+    var rows = "";
+    if (contact.email) {
+      rows += "<dt>Email</dt><dd>" + linkHTML(contact.email, "mailto:" + contact.email) + "</dd>";
     }
-    var tiles = projects.map(function (item, i) {
+    list(contact.lines).forEach(function (line) {
+      if (line && line.text) rows += "<dt>" + esc(line.label) + "</dt><dd>" + linkHTML(line.text, line.link) + "</dd>";
+    });
+    activeLinks().forEach(function (link) {
+      rows += "<dt>" + esc(link.label) + "</dt><dd>" + linkHTML(prettyUrl(link.url), link.url) + "</dd>";
+    });
+    if (!rows) return "";
+    return '<section class="page contact" aria-labelledby="contact-title">' +
+      '<h2 class="page-title" id="contact-title">Contact</h2>' +
+      '<div class="page-body"><dl class="contact-list">' + rows + "</dl></div></section>";
+  }
+
+  /* The one page. A featured project plays right here; any other project is a
+     picture that opens a page of its own. The contact details sit underneath. */
+  function viewHome() {
+    var reels = "";
+    var tiles = "";
+    projects.forEach(function (item) {
       var p = item.data;
       var meta = metaLine(p);
-      return '<li class="tile' + (p.featured ? " tile--featured" : "") + '">' +
-        '<a href="#/work/' + esc(item.slug) + '">' +
-        '<div class="frame">' + stillHTML(item, { alt: "Still from " + p.title, eager: i === 0, label: "Still to come" }) + "</div>" +
-        '<div class="caption"><span class="caption-title">' + esc(p.title) + "</span>" +
-        (meta ? '<span class="caption-meta">' + esc(meta) + "</span>" : "") +
-        "</div></a></li>";
-    }).join("");
+      var caption = '<div class="caption"><span class="caption-title">' + esc(p.title) + "</span>" +
+        (meta ? '<span class="caption-meta">' + esc(meta) + "</span>" : "") + "</div>";
+      if (p.featured) {
+        reels += '<section class="reel">' + playerHTML(item) + caption + "</section>";
+      } else {
+        tiles += '<li class="tile"><a href="#/work/' + esc(item.slug) + '">' +
+          '<div class="frame">' +
+          stillHTML(item, { alt: "Still from " + p.title, eager: !reels && !tiles, label: "Still to come" }) +
+          "</div>" + caption + "</a></li>";
+      }
+    });
+    var work = reels + (tiles ? '<ul class="grid">' + tiles + "</ul>" : "");
     return {
-      nav: "work",
       title: "",
-      html: '<h1 class="visually-hidden">Selected work</h1><ul class="grid">' + tiles + "</ul>",
+      html: '<h1 class="visually-hidden">' + esc([NAME, ROLE].filter(Boolean).join(" — ")) + "</h1>" +
+        (work || '<p class="empty">Work coming soon.</p>') +
+        contactHTML(),
     };
   }
 
@@ -202,7 +228,6 @@
     var next = projects.length > 1 ? projects[(item.index + 1) % projects.length] : null;
 
     return {
-      nav: "work",
       title: p.title,
       html: '<article class="project">' +
         playerHTML(item) +
@@ -220,44 +245,8 @@
     };
   }
 
-  function viewAbout() {
-    var about = SITE.about || {};
-    var portrait = safeUrl(about.portrait);
-    var paragraphs = list(about.paragraphs).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
-    return {
-      nav: "about",
-      title: "About",
-      html: '<section class="page"><h1 class="page-title">About</h1><div class="page-body">' +
-        (portrait ? '<img class="portrait" src="' + esc(portrait) + '" alt="' + esc(NAME) + '">' : "") +
-        paragraphs +
-        "</div></section>",
-    };
-  }
-
-  function viewContact() {
-    var contact = SITE.contact || {};
-    var rows = "";
-    if (contact.email) {
-      rows += "<dt>Email</dt><dd>" + linkHTML(contact.email, "mailto:" + contact.email) + "</dd>";
-    }
-    list(contact.lines).forEach(function (line) {
-      if (line && line.text) rows += "<dt>" + esc(line.label) + "</dt><dd>" + linkHTML(line.text, line.link) + "</dd>";
-    });
-    activeLinks().forEach(function (link) {
-      rows += "<dt>" + esc(link.label) + "</dt><dd>" + linkHTML(prettyUrl(link.url), link.url) + "</dd>";
-    });
-    return {
-      nav: "contact",
-      title: "Contact",
-      html: '<section class="page"><h1 class="page-title">Contact</h1><div class="page-body">' +
-        (rows ? '<dl class="contact-list">' + rows + "</dl>" : '<p class="empty">Contact details coming soon.</p>') +
-        "</div></section>",
-    };
-  }
-
   function viewNotFound() {
     return {
-      nav: "",
       title: "Not found",
       html: '<section class="page"><h1 class="page-title">Not found</h1><div class="page-body">' +
         '<p>That page isn’t here. <a href="#/">See the work</a>.</p></div></section>',
@@ -280,13 +269,12 @@
     var slug = "";
     try { slug = decodeURIComponent(parts[1] || ""); } catch (e) { slug = parts[1] || ""; }
 
-    if (!parts.length || (parts[0] === "work" && parts.length === 1)) return { name: "work" };
+    /* The site is one page. The old About and Contact addresses lead to it too. */
+    if (!parts.length || (parts.length === 1 && /^(work|about|contact)$/.test(parts[0]))) return { name: "work" };
     if (parts[0] === "work" && parts.length === 2) {
       var item = findProject(slug);
       return item ? { name: "project", item: item } : { name: "notfound" };
     }
-    if (parts[0] === "about" && parts.length === 1) return { name: "about" };
-    if (parts[0] === "contact" && parts.length === 1) return { name: "contact" };
     return { name: "notfound" };
   }
 
@@ -298,10 +286,8 @@
     if (current && current.name === "work") workScroll = window.scrollY;
 
     var view =
-      route.name === "work" ? viewWork() :
+      route.name === "work" ? viewHome() :
       route.name === "project" ? viewProject(route.item) :
-      route.name === "about" ? viewAbout() :
-      route.name === "contact" ? viewContact() :
       viewNotFound();
 
     var wrap = document.createElement("div");
@@ -313,11 +299,6 @@
     var home = [NAME, ROLE].filter(Boolean).join(" — ");
     document.title = view.title ? view.title + " — " + NAME : home;
 
-    for (var i = 0; i < navLinks.length; i++) {
-      if (navLinks[i].getAttribute("data-nav") === view.nav) navLinks[i].setAttribute("aria-current", "page");
-      else navLinks[i].removeAttribute("aria-current");
-    }
-
     if (!isFirst) {
       var backToGrid = route.name === "work" && current && current.name === "project";
       window.scrollTo(0, backToGrid ? workScroll : 0);
@@ -326,13 +307,17 @@
     current = route;
   }
 
+  /* The line under the name. Hidden when content.js leaves it empty. */
+  function renderTagline() {
+    if (!tagline) return;
+    var text = String(SITE.tagline || "").trim();
+    tagline.textContent = text;
+    tagline.hidden = !text;
+  }
+
   function renderFooter() {
     if (!footer) return;
-    var links = activeLinks().map(function (link) { return linkHTML(link.label, link.url); });
-    var email = SITE.contact && SITE.contact.email;
-    if (email) links.push(linkHTML("Email", "mailto:" + email));
-    footer.innerHTML = "<span>© " + new Date().getFullYear() + " " + esc(NAME) + "</span>" +
-      (links.length ? '<span class="footer-links">' + links.join("") + "</span>" : "");
+    footer.innerHTML = "<span>© " + new Date().getFullYear() + " " + esc(NAME) + "</span>";
   }
 
   /* ---------- start ---------- */
@@ -346,6 +331,7 @@
 
   window.addEventListener("hashchange", function () { render(false); });
 
+  renderTagline();
   renderFooter();
   render(true);
 

@@ -22,18 +22,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap">
 
-  <link rel="stylesheet" href="css/style.css">
+  <!-- The number after ?v= here and on the two scripts at the bottom goes up by one whenever
+       the stylesheet or the scripts change, so browsers fetch the new files instead of saved copies. -->
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <a class="wordmark" href="#/">Ben Majest</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#/" data-nav="work">Work</a>
-      <a href="#/about" data-nav="about">About</a>
-      <a href="#/contact" data-nav="contact">Contact</a>
-    </nav>
+    <!-- The line under the name. Its words come from js/content.js. -->
+    <p class="tagline" id="tagline" hidden></p>
   </header>
 
   <main id="main" tabindex="-1">
@@ -44,7 +43,7 @@
 
   <footer class="site-footer"></footer>
 
-  <script src="js/content.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/content.js?v=2"></script>
+  <script src="js/site.js?v=2"></script>
 </body>
 </html>
