@@ -2,7 +2,8 @@
    BEN MAJEST — SITE CONTENT
 
    This is the only file that needs editing to change what the site says.
-   Everything below is PLACEHOLDER text until the real details go in.
+   The first project (the reel) is real. Everything else below is still
+   PLACEHOLDER text until the real details go in.
 
    Rules of thumb:
    - Keep the quote marks and the commas exactly as they are.
@@ -23,27 +24,24 @@ window.SITE = {
      year         Year it came out.
      video        The Vimeo or YouTube link, pasted from the browser's address bar.
      still        A picture for the grid, e.g. "images/project-one.jpg"
-                  (16:9, around 2000 pixels wide works well).
+                  (16:9, around 2000 pixels wide works well). A full web
+                  address of a picture works too.
      featured     true makes it the big full-width one. Use it once, or not at all.
      description  A sentence or two. Optional.
      credits      Pairs of ["Role", "Name"]. Optional.
      ------------------------------------------------------------------------ */
   projects: [
     {
-      title: "Project One",
-      client: "Client name",
-      category: "Category",
+      /* Real: Ben's reel. The still is Vimeo's own thumbnail for this video. */
+      title: "Director's Reel",
+      client: "",
+      category: "",
       year: "2026",
-      video: "",
-      still: "",
+      video: "https://vimeo.com/1188234762/ae96863595",
+      still: "https://i.vimeocdn.com/video/2152448519-e6020a18342acec3856eff9b2a4bcc5abf50189ad34b13180edf199875118926-d_1920",
       featured: true,
-      description: "A line or two about this project goes here: what it is, who it was for, and anything worth knowing about how it was made.",
-      credits: [
-        ["Director", "Ben Majest"],
-        ["Production company", "Name"],
-        ["Director of photography", "Name"],
-        ["Editor", "Name"],
-      ],
+      description: "",
+      credits: [],
     },
     {
       title: "Project Two",
