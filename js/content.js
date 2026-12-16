@@ -2,8 +2,8 @@
    BEN MAJEST — SITE CONTENT
 
    This is the only file that needs editing to change what the site says.
-   The first project (the reel) and the bio are real. Everything else below
-   is still PLACEHOLDER text until the real details go in.
+   What shows on the site now is real: the reel and the bio. More projects
+   and the contact details are left empty until the real ones are ready.
 
    Rules of thumb:
    - Keep the quote marks and the commas exactly as they are.
@@ -43,71 +43,26 @@ window.SITE = {
       description: "",
       credits: [],
     },
+
+    /* MORE PROJECTS GO HERE. Nothing inside this note shows on the site.
+       To add a project: copy the block between the two dashed lines, paste
+       it just above this note, and fill it in.
+       - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     {
-      title: "Project Two",
+      title: "Project title",
       client: "Client name",
-      category: "Category",
+      category: "Commercial",
       year: "2026",
       video: "",
       still: "",
-      description: "A line or two about this project goes here.",
+      description: "A line or two about this project.",
       credits: [
         ["Director", "Ben Majest"],
         ["Production company", "Name"],
       ],
     },
-    {
-      title: "Project Three",
-      client: "Client name",
-      category: "Category",
-      year: "2025",
-      video: "",
-      still: "",
-      description: "A line or two about this project goes here.",
-      credits: [
-        ["Director", "Ben Majest"],
-        ["Production company", "Name"],
-      ],
-    },
-    {
-      title: "Project Four",
-      client: "Client name",
-      category: "Category",
-      year: "2025",
-      video: "",
-      still: "",
-      description: "A line or two about this project goes here.",
-      credits: [
-        ["Director", "Ben Majest"],
-        ["Production company", "Name"],
-      ],
-    },
-    {
-      title: "Project Five",
-      client: "Client name",
-      category: "Category",
-      year: "2024",
-      video: "",
-      still: "",
-      description: "A line or two about this project goes here.",
-      credits: [
-        ["Director", "Ben Majest"],
-        ["Production company", "Name"],
-      ],
-    },
-    {
-      title: "Project Six",
-      client: "Client name",
-      category: "Category",
-      year: "2024",
-      video: "",
-      still: "",
-      description: "A line or two about this project goes here.",
-      credits: [
-        ["Director", "Ben Majest"],
-        ["Production company", "Name"],
-      ],
-    },
+       - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    */
   ],
 
   /* ------------------------------------------------------------------------
@@ -126,11 +81,13 @@ window.SITE = {
      email   Shown as a link that opens the visitor's mail app.
      lines   Anything else: a rep, a production company, a phone number.
              link is optional (a web address, or "mailto:someone@example.com").
+
+     All left empty, as now, the page says "Contact details coming soon."
      ------------------------------------------------------------------------ */
   contact: {
-    email: "name@example.com",
+    email: "",
     lines: [
-      { label: "Representation", text: "Company name", link: "" },
+      { label: "Representation", text: "", link: "" },
     ],
   },
 
