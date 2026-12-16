@@ -35,24 +35,15 @@
     p a { color: #111; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   </style>
   <script>
-    /* Works out where the site's front page is (it sits in a sub-folder on the
-       temporary github.io address, and at the top level on benmajest.nyc), and
-       sends plain addresses such as /about to the matching page. */
+    /* Sends plain addresses such as /about or /work/project-one to the matching page. */
     (function () {
-      var parts = location.pathname.split("/");
-      var base = /\.github\.io$/i.test(location.hostname) && parts[1] ? "/" + parts[1] + "/" : "/";
-      var rest = location.pathname.slice(base.length).replace(/\/+$/, "");
-      window.SITE_HOME = base;
-      if (/^(about|contact|work(\/[a-z0-9-]+)?)$/i.test(rest)) location.replace(base + "#/" + rest);
+      var rest = location.pathname.replace(/^\/+|\/+$/g, "");
+      if (/^(about|contact|work(\/[a-z0-9-]+)?)$/i.test(rest)) location.replace("/#/" + rest);
     })();
   </script>
 </head>
 <body>
-  <a class="wordmark" id="home" href="/">Ben Majest</a>
-  <p>That page isn’t here. <a id="back" href="/">See the work</a>.</p>
-  <script>
-    document.getElementById("home").href = window.SITE_HOME;
-    document.getElementById("back").href = window.SITE_HOME;
-  </script>
+  <a class="wordmark" href="/">Ben Majest</a>
+  <p>That page isn’t here. <a href="/">See the work</a>.</p>
 </body>
 </html>
